@@ -1,6 +1,5 @@
 import { memberById } from '../data/team';
 import type { Lead, LeadSource, LeadStatus, Note } from '../types';
-import { daysUntil } from './dates';
 import { newId } from './ids';
 
 /** Salesperson sees only own leads, manager sees all. */
@@ -18,10 +17,6 @@ export function sortLeads(leads: Lead[]): Lead[] {
     if (!b.nextContact) return -1;
     return a.nextContact.localeCompare(b.nextContact);
   });
-}
-
-export function isOverdue(lead: Lead, now: Date): boolean {
-  return lead.nextContact !== null && daysUntil(lead.nextContact, now) < 0;
 }
 
 export interface NewLeadInput {

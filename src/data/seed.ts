@@ -82,8 +82,7 @@ export function createSeedState(now: Date): AppState {
     .filter((l) => l.assigneeId === null)
     .flatMap((l) => notifyNewLead(l, null, now));
 
-  const notifications = [...newLeadNotifications];
-  notifications.push(...dueNotifications(leads, notifications, now));
+  const notifications = [...newLeadNotifications, ...dueNotifications(leads, newLeadNotifications, now)];
 
   return { leads, notifications, currentUserId: BOSS_ID };
 }

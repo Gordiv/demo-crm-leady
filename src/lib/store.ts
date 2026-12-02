@@ -61,10 +61,12 @@ export function reducer(state: AppState, action: Action): AppState {
     case 'assign': {
       const lead = state.leads.find((l) => l.id === action.leadId);
       if (!lead || lead.assigneeId === action.assigneeId) return state;
-      const updated: Lead = { ...lead, assigneeId: action.assigneeId };
       return {
-        ...updateLead(state, lead.id, () => updated),
-        notifications: [...notifyAssigned(updated, action.actorId, action.now), ...state.notifications],
+        ...updateLead(state, lead.id, (l) => ({ ...l, assigneeId: action.assigneeId })),
+        notifications: [
+          ...notifyAssigned({ ...lead, assigneeId: action.assigneeId }, action.actorId, action.now),
+          ...state.notifications,
+        ],
       };
     }
     case 'mark_all_read':

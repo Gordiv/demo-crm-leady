@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { BOSS_ID, SALESPEOPLE, TEAM } from '../data/team';
-import { addNote, changeStatus, createLead, createNote, isOverdue, setNextContact, sortLeads, visibleLeads } from './leads';
+import { daysUntil } from './dates';
+import { addNote, changeStatus, createLead, createNote, setNextContact, sortLeads, visibleLeads } from './leads';
 
 const NOW = new Date(2026, 5, 15, 10, 0);
 
@@ -15,7 +16,7 @@ describe('seed data', () => {
   });
 
   it('contains overdue leads', () => {
-    expect(leads.some((l) => isOverdue(l, NOW))).toBe(true);
+    expect(leads.some((l) => l.nextContact !== null && daysUntil(l.nextContact, NOW) < 0)).toBe(true);
   });
 });
 

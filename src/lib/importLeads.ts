@@ -92,7 +92,6 @@ const phoneKey = (phone: string) => phone.replace(/\D/g, '').slice(-9);
 export interface ImportContext {
   assigneeId: string | null;
   now: Date;
-  makeId?: () => string;
 }
 
 /** Builds leads from the sheet; rows without a name and duplicates (same e-mail or phone) are skipped. */
@@ -141,7 +140,6 @@ export function importRows(
           notes: note ? [createNote('Import z Excela', note, ctx.now)] : [],
         },
         ctx.now,
-        ctx.makeId?.(),
       ),
     );
   });
