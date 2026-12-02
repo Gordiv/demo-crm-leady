@@ -10,7 +10,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** Manual lead entry, e.g. after a phone call. */
+// manual lead
 export function AddLeadDialog({ user, onAdd, onClose }: Props) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');

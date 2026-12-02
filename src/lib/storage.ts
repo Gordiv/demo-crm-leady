@@ -22,7 +22,7 @@ export function parseStored(raw: string | null): StoredData | null {
   }
 }
 
-/** The selected role lives per browser tab, so the form tab and the CRM tab do not overwrite each other. */
+// role per tab (form and CRM tabs must not overwrite each other)
 function loadUserId(): string {
   try {
     const id = sessionStorage.getItem(USER_KEY);
@@ -37,7 +37,7 @@ export function loadState(now: Date): AppState {
   try {
     data = parseStored(localStorage.getItem(STORAGE_KEY));
   } catch {
-    // Storage unavailable: fall back to the sample data.
+    // storage fallback
   }
   const base = data ?? createSeedState(now);
   return { leads: base.leads, notifications: base.notifications, currentUserId: loadUserId() };
@@ -49,6 +49,6 @@ export function saveState(state: AppState): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     sessionStorage.setItem(USER_KEY, state.currentUserId);
   } catch {
-    // Storage may be full or blocked; the demo keeps working in memory.
+    // storage fallback
   }
 }

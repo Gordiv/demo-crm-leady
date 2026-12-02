@@ -8,7 +8,7 @@ interface Props {
 
 const FORM_NOTE_AUTHOR = 'Formularz na stronie';
 
-/** Example client website with the public lead form. Leads arrive unassigned; the manager assigns them. */
+// client site
 export function ClientSitePage({ dispatch }: Props) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');

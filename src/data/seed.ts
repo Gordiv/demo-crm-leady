@@ -3,7 +3,7 @@ import { addDays } from '../lib/dates';
 import { dueNotifications, notifyNewLead } from '../lib/notifications';
 import { BOSS_ID, SALESPEOPLE } from './team';
 
-// [name, status, salesperson index (null = unassigned), source, days to next contact, note]
+// seed rows
 type Row = [string, LeadStatus, number | null, LeadSource, number | null, string | null];
 
 const ROWS: Row[] = [
@@ -50,7 +50,7 @@ function phoneFor(index: number): string {
   return `+48 5${10 + index} ${100 + index * 7} ${200 + index * 13}`;
 }
 
-/** Fictional starting data, dated relative to `now` so reminders are always visible. */
+// seed data
 export function createSeedState(now: Date): AppState {
   const leads: Lead[] = ROWS.map(([name, status, seller, source, days, note], i) => {
     const created = new Date(now.getTime() - (30 - i) * 86_400_000);

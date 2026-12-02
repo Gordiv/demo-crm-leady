@@ -3,7 +3,7 @@ import type { AppNotification, Lead, LeadStatus, NotificationType } from '../typ
 import { daysUntil, formatDate, relativeDayLabel } from './dates';
 import { newId } from './ids';
 
-/** A contact date this many days ahead (or closer) counts as "coming up". */
+// due window
 export const SOON_DAYS = 2;
 
 interface NotificationInput {
@@ -38,7 +38,7 @@ export function notifyAssigned(lead: Lead, actorId: string | null, now: Date): A
   return [make({ type: 'assigned', leadId: lead.id, recipientId: lead.assigneeId, text }, now)];
 }
 
-/** Goes to the assigned salesperson and the manager, except the person who made the change. */
+// recipients
 export function notifyStatusChange(
   lead: Lead,
   from: LeadStatus,
@@ -56,10 +56,7 @@ export function notifyStatusChange(
   );
 }
 
-/**
- * Reminders for contact dates that are close or past. Ids are derived from lead and date,
- * so a reminder is created once and a changed date produces a fresh one.
- */
+// due reminders
 export function dueNotifications(
   leads: Lead[],
   existing: AppNotification[],

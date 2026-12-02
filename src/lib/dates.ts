@@ -1,6 +1,6 @@
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Local calendar date as YYYY-MM-DD. */
+// iso date
 export function toIsoDate(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
@@ -9,7 +9,7 @@ export function addDays(now: Date, days: number): string {
   return toIsoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days));
 }
 
-/** Whole days from today to the given YYYY-MM-DD date (negative = in the past). */
+// days until
 export function daysUntil(iso: string, now: Date): number {
   const [y, m, d] = iso.split('-').map(Number);
   const target = Date.UTC(y, m - 1, d);
@@ -17,7 +17,7 @@ export function daysUntil(iso: string, now: Date): number {
   return Math.round((target - today) / 86_400_000);
 }
 
-/** DD.MM.YYYY */
+// display date
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-');
   return `${d}.${m}.${y}`;

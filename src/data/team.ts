@@ -2,7 +2,7 @@ import type { TeamMember } from '../types';
 
 export const BOSS_ID = 'u-szef';
 
-// Fictional team: three salespeople and one manager.
+// team
 export const TEAM: TeamMember[] = [
   { id: 'u-anna', name: 'Anna Kowalska', role: 'handlowiec', email: 'anna.kowalska@energo-doradca.example', phone: '+48 600 100 201' },
   { id: 'u-piotr', name: 'Piotr Zieliński', role: 'handlowiec', email: 'piotr.zielinski@energo-doradca.example', phone: '+48 600 100 202' },

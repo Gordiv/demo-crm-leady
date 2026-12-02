@@ -22,10 +22,10 @@ export default function App() {
 
   useEffect(() => saveState(state), [state]);
 
-  // Reminders for contact dates are derived from the leads; a no-op when nothing is due.
+  // due reminders
   useEffect(() => dispatch({ type: 'sync_due', now: new Date() }), [state.leads]);
 
-  // Pick up changes made in another tab (e.g. a lead sent from the client site form).
+  // cross-tab sync
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY) return;

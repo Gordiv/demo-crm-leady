@@ -6,7 +6,7 @@ interface Props {
   now: Date;
 }
 
-/** Next contact date; overdue dates are clearly marked in red and upcoming ones in amber. */
+// contact date
 export function ContactBadge({ date, now }: Props) {
   if (!date) return <span className="muted">brak daty</span>;
   const days = daysUntil(date, now);

@@ -16,7 +16,7 @@ export interface TeamMember {
 export interface Note {
   id: string;
   authorName: string;
-  createdAt: string; // ISO timestamp
+  createdAt: string;
   text: string;
 }
 
@@ -28,9 +28,9 @@ export interface Lead {
   status: LeadStatus;
   source: LeadSource;
   assigneeId: string | null;
-  nextContact: string | null; // YYYY-MM-DD
+  nextContact: string | null;
   notes: Note[];
-  createdAt: string; // ISO timestamp
+  createdAt: string;
 }
 
 export type NotificationType =
@@ -43,9 +43,9 @@ export type NotificationType =
 export interface AppNotification {
   id: string;
   type: NotificationType;
-  leadId: string | null; // null for the Excel import summary
+  leadId: string | null;
   recipientId: string;
-  createdAt: string; // ISO timestamp
+  createdAt: string;
   text: string;
   read: boolean;
 }

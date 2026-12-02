@@ -14,7 +14,7 @@ export const IMPORT_FIELDS: { key: ImportField; label: string; hints: string[] }
   { key: 'nextContact', label: 'Data następnego kontaktu', hints: ['nastepny', 'kontakt', 'termin', 'data'] },
 ];
 
-/** Column index per field, null = not imported. */
+// column map
 export type Mapping = Record<ImportField, number | null>;
 
 export type CellValue = string | number | boolean | Date | null | undefined;
@@ -25,7 +25,7 @@ export interface SheetTable {
 }
 
 export interface SkippedRow {
-  row: number; // row number in the sheet (header is row 1)
+  row: number;
   reason: string;
 }
 
@@ -36,7 +36,7 @@ export interface ImportResult {
 
 const isEmptyCell = (v: CellValue) => v === null || v === undefined || String(v).trim() === '';
 
-/** First row is treated as headers; fully empty rows are dropped. */
+// parse rows
 export function toTable(data: CellValue[][]): SheetTable {
   const [header = [], ...rows] = data;
   return {
@@ -52,7 +52,7 @@ const plain = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/ł/g, 'l');
 
-/** Suggests a column for each field from header names; each column is used at most once. */
+// guess columns
 export function guessMapping(headers: string[]): Mapping {
   const mapping: Mapping = { name: null, phone: null, email: null, status: null, notes: null, nextContact: null };
   const used = new Set<number>();
@@ -73,7 +73,7 @@ export function parseStatus(v: CellValue): LeadStatus {
   return STATUSES.find((status) => status === s) ?? 'nowy';
 }
 
-/** Accepts Excel dates, YYYY-MM-DD and DD.MM.YYYY. Excel dates are read as UTC midnight. */
+// date parsing (excel dates are UTC midnight)
 export function parseDate(v: CellValue): string | null {
   if (v instanceof Date) {
     if (Number.isNaN(v.getTime())) return null;
@@ -94,7 +94,7 @@ export interface ImportContext {
   now: Date;
 }
 
-/** Builds leads from the sheet; rows without a name and duplicates (same e-mail or phone) are skipped. */
+// build leads
 export function importRows(
   table: SheetTable,
   mapping: Mapping,

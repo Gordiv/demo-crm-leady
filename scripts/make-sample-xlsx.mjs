@@ -1,5 +1,4 @@
-// Generates public/przyklad-leady.xlsx: fictional leads for trying out the Excel import.
-// Usage: npm run sample-xlsx
+// sample xlsx
 import { fileURLToPath } from 'node:url';
 import writeExcelFile from 'write-excel-file/node';
 
@@ -10,7 +9,7 @@ const day = (offset) => {
   return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + offset));
 };
 
-// name, phone, e-mail, status, note, next contact (days from today)
+// columns
 const LEADS = [
   ['Hanna Walczak', '+48 601 220 301', 'hanna.walczak@example.com', 'nowy', 'Fotowoltaika na dom 120 m².', 1],
   ['Bartosz Kaczmarek', '+48 601 220 302', 'bartosz.kaczmarek@example.com', 'kontakt', 'Prosi o wstępną wycenę pompy ciepła.', 2],
@@ -20,9 +19,9 @@ const LEADS = [
   ['Filip Czarnecki', '+48 601 220 306', 'filip.czarnecki@example.com', 'kontakt', 'Oddzwonić po weekendzie.', 4],
   ['Zofia Rutkowska', '+48 601 220 307', 'zofia.rutkowska@example.com', 'nowy', 'Chce porównać pompę ciepła z kotłem gazowym.', 6],
   ['Mateusz Górski', '+48 601 220 308', 'mateusz.gorski@example.com', 'oferta', '', 8],
-  // Duplicate of a lead already in the demo data (same e-mail): will be skipped.
+  // duplicate
   ['Jan Nowicki', '+48 601 220 309', 'jan.nowicki@example.com', 'nowy', 'Wpis powtórzony z arkusza.', 1],
-  // No name: will be skipped.
+  // no name
   ['', '+48 601 220 310', 'brak.nazwiska@example.com', 'nowy', '', null],
   ['Eliza Baran', '+48 601 220 311', 'eliza.baran@example.com', 'kontakt', 'Zainteresowana audytem budynku.', 9],
   ['Kamil Duda', '+48 601 220 312', 'kamil.duda@example.com', 'nowy', 'Dom w budowie, pyta o fotowoltaikę.', 12],

@@ -2,14 +2,14 @@ import { memberById } from '../data/team';
 import type { Lead, LeadSource, LeadStatus, Note } from '../types';
 import { newId } from './ids';
 
-/** Salesperson sees only own leads, manager sees all. */
+// role filter
 export function visibleLeads(leads: Lead[], userId: string): Lead[] {
   const user = memberById(userId);
   if (!user) return [];
   return user.role === 'szef' ? leads : leads.filter((l) => l.assigneeId === userId);
 }
 
-/** Nearest contact date first (overdue on top), leads without a date last. */
+// sort by contact
 export function sortLeads(leads: Lead[]): Lead[] {
   return [...leads].sort((a, b) => {
     if (a.nextContact === b.nextContact) return b.createdAt.localeCompare(a.createdAt);

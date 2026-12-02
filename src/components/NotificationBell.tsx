@@ -11,7 +11,7 @@ const TYPE_LABEL: Record<NotificationType, string> = {
 };
 
 interface Props {
-  notifications: AppNotification[]; // already filtered to the current user, newest first
+  notifications: AppNotification[];
   canOpenLead: (leadId: string) => boolean;
   onOpenLead: (leadId: string) => void;
   onPreview: (notification: AppNotification, kind: 'email' | 'whatsapp') => void;

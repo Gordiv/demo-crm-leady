@@ -29,7 +29,7 @@ export function ImportDialog({ user, existing, onImport, onClose }: Props) {
     setError('');
     setFileName(file.name);
     try {
-      // Loaded on demand: the Excel reader is only needed for importing.
+      // lazy xlsx
       const { readSheet } = await import('read-excel-file/browser');
       const parsed = toTable((await readSheet(file)) as CellValue[][]);
       if (parsed.rows.length === 0) throw new Error('empty');
